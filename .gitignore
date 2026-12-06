@@ -1,0 +1,16 @@
+# colcon build output (if built in this folder instead of a workspace)
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.pyc
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+*:Zone.Identifier
