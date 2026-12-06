@@ -1,0 +1,29 @@
+# trajcontrol_cpp parameters. Lengths in mm, as the robot's move action, unless noted.
+trajcontrol:
+  ros__parameters:
+    base_frame: "base_link"
+    target_topic: "/planning/target"           # geometry_msgs/PointStamped, any TF frame [m]
+    skin_entry_topic: "/planning/skin_entry"   # geometry_msgs/PointStamped, any TF frame [m]
+    tip_topic: "/needle/state/tip"
+    joint_states_topic: "/joint_states"
+    joint_names: ["horizontal_joint", "insertion_joint", "vertical_joint"]  # robot x, y, z
+    move_action: "/stage/move_and_observe"
+    tip_timeout_s: 1.0         # a step needs a tip at most this old [s]
+    next_step_preview_period_s: 0.2  # recompute the next step's preview (status next_*) at most this often [s]
+
+    # Controller, as the original trajcontrol (controller_mpc.py, estimator.py)
+    horizon: 8                 # H
+    insertion_step: 5.0        # smartneedle_mpc.launch.py default
+    safe_limit: 6.0            # SAFE_LIMIT: maximum lateral correction around the skin entry
+    move_tolerance: 0.5        # GALIL_ERR: position tolerance of each move
+    alpha: 0.65                # Jacobian update gain
+    weights: [1.0, 1.0, 3.5, 3.5]  # tip error weights: x, z, horizontal angle, vertical angle
+    smoothness_weight: 0.0     # weight of lateral moves between steps (obj2, unused in the original)
+    jacobian_file: ""          # initial Jacobian; empty: config/jacobian_initial.csv of this package
+
+needle_tip:
+  ros__parameters:
+    base_frame: "base_link"
+    shape_topic: "/needle/state/current_shape"
+    tip_topic: "/needle/state/tip"
+    shape_scale: 0.001         # FBGS-ROS2-pipeline publishes the shape in mm
