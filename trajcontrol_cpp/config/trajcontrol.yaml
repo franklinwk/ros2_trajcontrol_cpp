@@ -27,3 +27,4 @@ needle_tip:
     shape_topic: "/needle/state/current_shape"
     tip_topic: "/needle/state/tip"
     shape_scale: 0.001         # FBGS-ROS2-pipeline publishes the shape in mm
+    tf_grace_s: 3.0            # warn about a missing needle -> base_link transform only after this long

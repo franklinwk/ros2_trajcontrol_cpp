@@ -10,6 +10,7 @@ from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
+from launch_ros.parameter_descriptions import ParameterValue
 
 
 def generate_launch_description():
@@ -30,6 +31,7 @@ def generate_launch_description():
             name="trajcontrol",
             output="screen",
             emulate_tty=True,
-            parameters=[config, {"insertion_step": insertion_step}],
+            # As a float, so that insertion_step:=5 works too (the node does not accept an integer)
+            parameters=[config, {"insertion_step": ParameterValue(insertion_step, value_type=float)}],
         ),
     ])
